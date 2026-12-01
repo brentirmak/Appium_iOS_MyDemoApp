@@ -112,7 +112,7 @@ def send_failure_email(
     params = {
         "from": sender,
         "to": recipient_list,
-        "subject": f"{label} - First Test Failure",
+        "subject": f"{label} - {test_name} - {test_script} Failed",
         "html": html_body,
     }
 
