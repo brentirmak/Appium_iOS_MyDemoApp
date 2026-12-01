@@ -1,3 +1,6 @@
+#
+# (12/1/26 - 11 transactions)
+#
 from pages.home_page import HomePage
 from pages.menu_page import MenuPage
 from pages.webview_page import WebViewPage
@@ -43,6 +46,7 @@ def test_03_QRCodeScannerPage(driver):
     qrcodescanner_page = QRCodeScannerPage(driver)
     menu_page.click_qrcodescanner()
     assert qrcodescanner_page.header_visible(), "QRCodeScanner page header is not visible"
+    qrcodescanner_page.click_back_button()
     print("Verified that the QRCodeScanner page header is visible")
     print("\nEnded test_03_QRCodeScannerPage transaction")
 
