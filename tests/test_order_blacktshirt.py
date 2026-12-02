@@ -1,7 +1,7 @@
 from pages.menu_page import MenuPage
 from pages.login_page import LoginPage
 from pages.products_page import ProductsPage
-from pages.black_tshirt_page import BlackTShirtPage
+from pages.tshirt_page import TShirtPage
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
 from utils.transaction_logger import execute_transaction
@@ -20,27 +20,27 @@ def test_01_SortProductByPrice(driver):
 def test_02_SelectBlackTshirt(driver):
     print("\nStarting test_02_SelectBlackTshirt transaction")
     product_page = ProductsPage(driver)
-    black_tshirt_page = BlackTShirtPage(driver)
+    tshirt_page = TShirtPage(driver)
     product_page.click_black_tshirt_image()
-    assert black_tshirt_page.header_visible(),"Black Tshirt page header is not visible"
+    assert tshirt_page.header_visible("T-Shirt Black"),"Black Tshirt page header is not visible"
     print("Black TShirt header is visible")
     print("Ended test_02_SelectBlackTshirt transaction")
 
 def test_03_ScrollToViewBlackTshirtDesc(driver):
     print("\nStarting test_03_ScrollToViewBlackTshirtDesc transaction")
-    black_tshirt_page = BlackTShirtPage(driver)
-    black_tshirt_page.scroll_to_bottom_of_page()
-    assert black_tshirt_page.product_description_visible(),"Product Description is not visible"
+    tshirt_page = TShirtPage(driver)
+    tshirt_page.scroll_to_bottom_of_page()
+    assert tshirt_page.product_description_visible(),"Product Description is not visible"
     print("Black TShirt description is visible")
     print("\nEnded test_03_ScrollToViewBlackTshirtDesc transaction")
             
 def test_04_AddBlackTshirtsToCart(driver):
     print("\nStarting test_04_AddBlackTshirtsToCart")        
-    black_tshirt_page = BlackTShirtPage(driver)
-    black_tshirt_page.click_product_plus_button()
-    black_tshirt_page.capture_product_quantity()
-    black_tshirt_page.click_add_to_cart_button()
-    assert black_tshirt_page.cart_with_two_items_visible(),"Cart with 2 items is not visible"
+    tshirt_page = TShirtPage(driver)
+    tshirt_page.click_plus_icon(2)
+    tshirt_page.quantity_value(2) 
+    tshirt_page.click_add_to_cart_button()
+    assert tshirt_page.cart_with_items_visible(2), "Cart with 2 items is not visible"
     print("Cart with two items is visible")
     print("Added Black TShirts to cart")
     print("\nEnded test_04_AddBlackTshirtsToCart")   
