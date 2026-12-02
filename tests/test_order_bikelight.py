@@ -1,3 +1,6 @@
+#
+# 12/1/26 - 16 trxs
+#
 from pages.menu_page import MenuPage
 from pages.login_page import LoginPage
 from pages.products_page import ProductsPage
@@ -11,16 +14,16 @@ def test_01_GoToBikeLightProductPage(driver):
     product_page = ProductsPage(driver)
     bike_light_page = BikeLightPage(driver)
     product_page.select_bike_light()
-    assert bike_light_page.header_visible(), "Bike Light page header is not visible"
+    assert bike_light_page.header_visible("Bike Light"), "Bike Light page header is not visible"
     print("Ended test_01_GoToBikeLightProductPage transaction")
 
 def test_02_AddFiveBikeLightsToCart(driver):
     print("\nStarting test_02_AddFiveBikeLightsToCart transaction")
     bike_light_page = BikeLightPage(driver)
     bike_light_page.click_plus_icon(5)
-    bike_light_page.verify_quantity_value()
+    bike_light_page.quantity_value(5) 
     bike_light_page.click_add_to_cart_button()
-    assert bike_light_page.cart_with_five_items_visible(),"Cart with 5 items is not visible"
+    assert bike_light_page.cart_with_items_visible(5), "Cart with 5 items is not visible"
     print("Ended test_02_AddFiveBikeLightsToCart transaction")
 
 def test_03_GoToShoppingCart(driver):

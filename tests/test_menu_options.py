@@ -1,5 +1,5 @@
 #
-# (12/1/26 - 11 transactions)
+# 12/1/26 - 11 transactions
 #
 from pages.home_page import HomePage
 from pages.menu_page import MenuPage

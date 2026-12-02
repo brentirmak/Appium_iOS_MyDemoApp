@@ -1,25 +1,28 @@
+#
+# 12/1/26 - 8 trxs
+#
+
 from pages.menu_page import MenuPage
 from pages.login_page import LoginPage
 from pages.products_page import ProductsPage
-from pages.greenbackpack_page import GreenBackpackPage
+from pages.backpack_page import BackpackPage
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
 from utils.transaction_logger import execute_transaction
 
-
 def test_01_SelectGreenBackpackProduct(driver):
     print("\nStarting test_01_SelectGreenBackpackProduct transaction")
     product_page = ProductsPage(driver)
-    green_backpack_page = GreenBackpackPage(driver)
+    backpack_page = BackpackPage(driver)
     product_page.click_green_backpack_product()
-    assert green_backpack_page.header_visible(), "Green Backpage page header is not visible"
+    assert backpack_page.header_visible("Green Backpack"), "Backpack page header is not visible"
     print("Ended test_01_SelectGreenBackpackProduct transaction")
 
 def test_02_AddGreenBackpackToCart(driver):
     print("\nStarting test_02_AddGreenBackpackToCart transaction")
-    green_backpack_page = GreenBackpackPage(driver)
-    green_backpack_page.click_add_to_cart_button()
-    assert green_backpack_page.cart_with_one_item_visible(), "Cart with one item is not visible"
+    backpack_page = BackpackPage(driver)
+    backpack_page.click_add_to_cart_button()
+    assert backpack_page.cart_with_items_visible(1), "Cart with 1 item is not visible"
     print("Ended test_02_AddGreenBackpackToCart transaction")
 
 def test_03_ProceedToCheckout(driver):
@@ -28,8 +31,8 @@ def test_03_ProceedToCheckout(driver):
     cart_page = CartPage(driver)
     login_page = LoginPage(driver)
     product_page.click_shopping_cart_icon()
+    assert cart_page.header_visible(),"Cart page header is not visible"
     assert cart_page.one_greenbackpack_pretax_amount_visible(), "Pretax amount for 1 green backpack is not visible"
-    assert cart_page.header_visible(), "Cart page header is not visible"
     cart_page.click_proceed_to_checkout_button()
     assert login_page.header_visible(), "Login page header is not visible"
     print("Login header is visible")

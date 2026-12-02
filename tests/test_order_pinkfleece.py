@@ -12,21 +12,21 @@ def test_01_SelectPinkFleeceProduct(driver):
     product_page = ProductsPage(driver)
     fleece_page = FleecePage(driver)
     product_page.select_pink_fleece()
-    assert fleece_page.header_visible(), "Fleece page header is not visible"
+    assert fleece_page.header_visible("Pink Fleece"), "Fleece page header is not visible"
     print("Ended test_01_SelectPinkFleeceProduct transaction")
 
 def test_02_SetPinkFleeceQuantity(driver):
     print("\nStarting test_02_SetPinkFleeceQuantity transaction")
     fleece_page = FleecePage(driver)
-    fleece_page.click_plus_icon(14)
-    fleece_page.quantity_value()
+    fleece_page.click_plus_icon(15)
+    fleece_page.quantity_value(15)
     print("Ended test_02_SetPinkFleeceQuantity transaction")
 
 def test_03_AddFleeceToCart(driver):
     print("\nStarting test_03_AddFleeceToCart transaction")
     fleece_page = FleecePage(driver)
     fleece_page.click_add_to_cart_button()
-    assert fleece_page.cart_with_fifteen_items_visible(), "Cart with 15 items is not visible"
+    assert fleece_page.cart_with_items_visible(15), "Cart with 15 items is not visible"
     print("Ended test_03_AddFleeceToCart transaction")
 
 def test_04_GoToShoppingCart(driver):

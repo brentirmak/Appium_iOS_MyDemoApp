@@ -12,21 +12,21 @@ def test_01_SelectOnesieProduct(driver):
     product_page = ProductsPage(driver)
     onesie_page = OnesiePage(driver)
     product_page.select_onesie(),
-    assert onesie_page.header_visible(), "Onesie page header is not visible"
+    assert onesie_page.header_visible("Onesie"), "Onesie page header is not visible"
     print("Ended test_01_SelectOnesieProduct transaction")
 
 def test_02_SelectProductQuantity(driver):
     print("\nStarting test_02_SelectProductQuantity transaction")
     onesie_page = OnesiePage(driver)
     onesie_page.click_plus_icon(10)
-    onesie_page.quantity_value()
+    onesie_page.quantity_value(10)
     print("Ended test_02_SelectProductQuantity transaction")
 
 def test_03_AddOnesieToCart(driver):
     print("\nStarting test_03_AddOnesieToCart transaction")
     onesie_page = OnesiePage(driver)
     onesie_page.click_add_to_cart_button()
-    assert onesie_page.cart_with_ten_items_visible(), "Cart with one item is not visible"
+    assert onesie_page.cart_with_items_visible(10), "Cart with 10 items is not visible"
     print("Ended test_03_AddOnesieToCart transaction")
 
 def test_04_ProceedToCheckout(driver):
