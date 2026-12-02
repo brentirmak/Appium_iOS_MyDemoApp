@@ -16,6 +16,8 @@ class CartPage(BasePage):
     PRETAX_CART_AMOUNT_FOR_TEN_ONESIES = (AppiumBy.ACCESSIBILITY_ID,'$79.90')
     PRETAX_CART_AMOUNT_FOR_FIFTEEN_FLEECES = (AppiumBy.ACCESSIBILITY_ID,'$749.85')
 
+    PRETAX_CART_AMOUNT_FOR_BULK1_ORDER = (AppiumBy.ACCESSIBILITY_ID,'$889.70')
+
 
     def header_visible(self, timeout=30):
         print("Will confirm that the MyCart page header is visible")
@@ -68,4 +70,10 @@ class CartPage(BasePage):
         print("Will confirm that $749.85 is visible")
         visible = self.is_visible(self.PRETAX_CART_AMOUNT_FOR_FIFTEEN_FLEECES)
         assert visible, f"Expected pretax amount not visible using locator: {self.PRETAX_CART_AMOUNT_FOR_FIFTEEN_FLEECES}"
+        return visible
+
+    def bulk1_pretax_amount_visible(self, timeout=30):
+        print("Will confirm that $889.70 is visible")
+        visible = self.is_visible(self.PRETAX_CART_AMOUNT_FOR_BULK1_ORDER)
+        assert visible, f"Expected pretax amount not visible using locator: {self.PRETAX_CART_AMOUNT_FOR_BULK1_ORDER}"
         return visible
