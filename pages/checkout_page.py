@@ -40,6 +40,9 @@ class CheckoutPage(BasePage):
     POSTTAX_CART_AMOUNT_FOR_TWO_TSHIRTS = (AppiumBy.ACCESSIBILITY_ID, '$37.97')
     POSTTAX_CART_AMOUNT_FOR_TEN_ONESIES = (AppiumBy.ACCESSIBILITY_ID, '$85.89')
     POSTTAX_CART_AMOUNT_FOR_FIFTEEN_ONESIES = (AppiumBy.ACCESSIBILITY_ID, '$755.84')
+
+    POSTTAX_CART_AMOUNT_FOR_BULK1 = (AppiumBy.ACCESSIBILITY_ID, '$895.69')
+
     KEYBOARD_DISMISS_TARGETS = (ADDRESS_2_FIELD, PAYMENT_FULLNAME_FIELD)
 
     # ---------------------------
@@ -178,6 +181,11 @@ class CheckoutPage(BasePage):
         assert visible, f"Expected pretax amount not visible using locator: {self.POSTTAX_CART_AMOUNT_FOR_FIFTEEN_ONESIES}"
         return visible
 
+    def bulk1_posttax_amount_visible(self, timeout=30):
+        print("Will confirm that $895.69 is visible")
+        visible = self.is_visible(self.POSTTAX_CART_AMOUNT_FOR_BULK1)
+        assert visible, f"Expected pretax amount not visible using locator: {self.POSTTAX_CART_AMOUNT_FOR_BULK1}"
+        return visible
     
     # ---------------------------
     # Place order
