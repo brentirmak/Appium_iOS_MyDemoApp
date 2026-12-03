@@ -74,7 +74,7 @@ class TShirtPage(BasePage):
         if expected_items == 5:
             cart_value = self.CART_WITH_FIVE_ITEMS
         if expected_items == 10:
-            cart_value = self.CART_WITH_FIVE_ITEMS
+            cart_value = self.CART_WITH_TEN_ITEMS
         if expected_items == 15:
             cart_value = self.CART_WITH_FIFTEEN_ITEMS
         if expected_items == 30:
