@@ -42,12 +42,23 @@ def test_02_WebviewPage(driver):
 
 def test_03_QRCodeScannerPage(driver):
     print("\nStarting test_03_QRCodeScannerPage transaction")
+    home_page = HomePage(driver)
     menu_page = MenuPage(driver)
     qrcodescanner_page = QRCodeScannerPage(driver)
     menu_page.click_qrcodescanner()
     assert qrcodescanner_page.header_visible(), "QRCodeScanner page header is not visible"
-    qrcodescanner_page.click_back_button()
     print("Verified that the QRCodeScanner page header is visible")
+    try:
+        qrcodescanner_page.click_back_button()
+        assert menu_page.mydemoapp_logo_visible(),"MyDemoApp logo is not visible"
+    except:
+        try:
+            qrcodescanner_page.click_back_button_alt()
+            assert menu_page.mydemoapp_logo_visible(),"MyDemoApp logo is not visible"
+        except:
+            home_page.open_menu()
+            assert menu_page.mydemoapp_logo_visible(),"MyDemoApp logo is not visible"
+    
     print("\nEnded test_03_QRCodeScannerPage transaction")
 
 def test_04_GeoLocationPage(driver):
