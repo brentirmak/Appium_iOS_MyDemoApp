@@ -58,7 +58,6 @@ def test_03_QRCodeScannerPage(driver):
         except:
             home_page.open_menu()
             assert menu_page.mydemoapp_logo_visible(),"MyDemoApp logo is not visible"
-    
     print("\nEnded test_03_QRCodeScannerPage transaction")
 
 def test_04_GeoLocationPage(driver):
@@ -111,7 +110,6 @@ def test_07_ReportBugDebugPage(driver):
     reportbug_debug_page.click_debug_back_icon()
     assert menu_page.mydemoapp_logo_visible(),"MyDemoApp logo is not visible"
     print("Verified that the MyDemoApp logo is visible")
-
     print("Ended test_07_ReportBugDebugPage transaction")
 
 def test_08_PushNotificationsPage(driver):

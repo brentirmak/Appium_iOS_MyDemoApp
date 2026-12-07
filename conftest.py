@@ -69,6 +69,7 @@ CAPABILITIES = {
     "appium:includeSafariInWebviews": True,
     "appium:newCommandTimeout": 3600,
     "appium:connectHardwareKeyboard": True,
+    "appium:isHeadless": True,
 }
 
 
@@ -108,7 +109,10 @@ def driver():
 
     yield _driver
 
-    _driver.quit()
+    try:
+        _driver.quit()
+    finally:
+        subprocess.run(["pkill", "-9", "-x", "DeviceHub"], check=False)
 
 
 # ---------------------------------------------------------
@@ -295,8 +299,9 @@ def mysql_logger():
 def open_simulator_gui():
 
     subprocess.run(
-        ["open", "-a", "Simulator"],
+        ["open", "-a", "Device Hub"],
         check=False
     )
 
     yield
+
