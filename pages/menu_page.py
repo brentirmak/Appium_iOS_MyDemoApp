@@ -8,7 +8,7 @@ from selenium.webdriver.support import expected_conditions as EC
 class MenuPage(BasePage):
 
     LOGOUT_MENU_ITEM = (AppiumBy.XPATH,'//XCUIElementTypeButton[@name="LogOut-menu-item"]')
-    WEBVIEW_MENU_ITEM = (AppiumBy.ACCESSIBILITY_ID,"Webview-menu-item")
+    WEBVIEW_MENU_ITEM = (AppiumBy.ACCESSIBILITY_ID, "Webview-menu-item")
     QRCODE_SCANNER_MENU_ITEM = (AppiumBy.XPATH,'//XCUIElementTypeButton[@name="QrCodeScanner-menu-item"]')
     GEO_LOCATION_MENU_ITEM = (AppiumBy.XPATH,'//XCUIElementTypeButton[@name="GeoLocation-menu-item"]')
     DRAWING_MENU_ITEM = (AppiumBy.XPATH,'//XCUIElementTypeButton[@name="Drawing-menu-item"]')
@@ -16,7 +16,7 @@ class MenuPage(BasePage):
     REPORT_BUG_DEBUG_MENU_ITEM = (AppiumBy.ACCESSIBILITY_ID,"Report a Bug (debug)")
     PUSH_NOTIFICATIONS_MENU_ITEM = (AppiumBy.ACCESSIBILITY_ID,"Push Notifications")
     FACEID_MENU_ITEM = (AppiumBy.ACCESSIBILITY_ID,"FaceID")
-    LOGIN_MENU_ITEM = (AppiumBy.XPATH,'//XCUIElementTypeButton[@name="LogOut-menu-item"]')
+    LOGIN_MENU_ITEM = (AppiumBy.XPATH,'//XCUIElementTypeOther[@name="Login Button"]')
     MYDEMOAPP_LOGO = (AppiumBy.XPATH,'//XCUIElementTypeImage[@name="AppTitle Icons"]')
     ABOUT_MENU_ITEM = (AppiumBy.ACCESSIBILITY_ID,"About-menu-item")
 

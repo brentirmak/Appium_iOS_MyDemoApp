@@ -7,7 +7,7 @@ class LoginPage(BasePage):
     LOGIN_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeScrollView/XCUIElementTypeOther[1]/XCUIElementTypeStaticText[@name="Login"]')
     USERNAME_FIELD = (AppiumBy.XPATH,'//XCUIElementTypeTextField')
     PASSWORD_FIELD = (AppiumBy.XPATH,'//XCUIElementTypeSecureTextField')
-    LOGIN_BUTTON = (AppiumBy.XPATH,'//XCUIElementTypeButton[@name="Login"]')
+    LOGIN_BUTTON = (AppiumBy.XPATH, '//XCUIElementTypeButton[@name="Login"]')
     NOT_NOW_BUTTON = (AppiumBy.XPATH,'//XCUIElementTypeButton[@name="Not Now"]')
     PRODUCTS_PAGE_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeOther[@name="Catalog-screen"]/XCUIElementTypeOther[1]')
 
