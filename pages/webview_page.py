@@ -1,10 +1,16 @@
+import pytest
 from appium.webdriver.common.appiumby import AppiumBy
+from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
 from pages.base_page import BasePage
 import time
 
 class WebViewPage(BasePage):
 
-    URL_FIELD = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Enter an https URL"]')
+    #URL_FIELD = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Enter an https URL"]')
+    URL_FIELD = (AppiumBy.XPATH,"//XCUIElementTypeTextField")
+    GO_TO_SITE_BUTTON = (AppiumBy.XPATH,'//XCUIElementTypeButton[@name="Go To Site"]')
     MORE_BACK_ARROW = (AppiumBy.ACCESSIBILITY_ID,"More-tab-item")
 
     def url_field_visible(self, timeout=30):
