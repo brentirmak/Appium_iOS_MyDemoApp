@@ -14,7 +14,7 @@ def test_01_SelectGreenBackpackProduct(driver):
     print("\nStarting test_01_SelectGreenBackpackProduct transaction")
     product_page = ProductsPage(driver)
     backpack_page = BackpackPage(driver)
-    product_page.click_green_backpack_product()
+    product_page.select_green_backpack()
     assert backpack_page.header_visible("Green Backpack"), "Backpack page header is not visible"
     print("Ended test_01_SelectGreenBackpackProduct transaction")
 
