@@ -12,7 +12,11 @@ class ProductsPage(BasePage):
     #
     GREEN_BACKPACK_IMAGE = (AppiumBy.XPATH,'(//XCUIElementTypeImage[@name="Product Image"])[2]')
     RED_BACKPACK_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "Backpack - Red") or contains(@label, "Backpack - Red")]',)
-    
+    BLACK_BACKPACK_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "Backpack - Black") or contains(@label, "Backpack - Black")]',)
+    ORANGE_BACKPACK_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "Backpack - Orange") or contains(@label, "Backpack - Orange")]',)
+    VIOLET_BACKPACK_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "Backpack - Violet") or contains(@label, "Backpack - Violet")]',)
+    YELLOW_BACKPACK_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "Backpack - Yellow") or contains(@label, "Backpack - Yellow")]',)
+
     #
     # Fleece
     #
@@ -40,6 +44,46 @@ class ProductsPage(BasePage):
     # Select Product
     #
 
+    ##########################################################################################
+    # Backpacks
+    #
+    def select_black_backpack(self, max_swipes=30): 
+        print("Scrolling down to find 'Sauce Labs Backpack - Black'")
+        self.scroll_down_to_element(self.BLACK_BACKPACK_ITEM, max_swipes=max_swipes)
+        print("Clicking 'Sauce Labs Backpack - Black")
+        self.click(self.BLACK_BACKPACK_ITEM)
+
+    def select_green_backpack(self, timeout=30):
+        print("Clicking on green backpack product")
+        self.click(self.GREEN_BACKPACK_IMAGE)
+        print("Clicked green backpack product")
+
+    def select_orange_backpack(self, max_swipes=30): 
+        print("Scrolling down to find 'Sauce Labs Backpack - Orange'")
+        self.scroll_down_to_element(self.ORANGE_BACKPACK_ITEM, max_swipes=max_swipes)
+        print("Clicking 'Sauce Labs Backpack - Orange")
+        self.click(self.ORANGE_BACKPACK_ITEM)
+
+    def select_red_backpack(self, max_swipes=30): 
+        print("Scrolling down to find 'Sauce Labs Backpack - Red'")
+        self.scroll_down_to_element(self.RED_BACKPACK_ITEM, max_swipes=max_swipes)
+        print("Clicking 'Sauce Labs Backpack - Red")
+        self.click(self.RED_BACKPACK_ITEM)
+
+    def select_violet_backpack(self, max_swipes=30): 
+        print("Scrolling down to find 'Sauce Labs Backpack - Violet'")
+        self.scroll_down_to_element(self.VIOLET_BACKPACK_ITEM, max_swipes=max_swipes)
+        print("Clicking 'Sauce Labs Backpack - Violet")
+        self.click(self.VIOLET_BACKPACK_ITEM)
+
+    def select_yellow_backpack(self, max_swipes=30): 
+        print("Scrolling down to find 'Sauce Labs Backpack - Yellow'")
+        self.scroll_down_to_element(self.YELLOW_BACKPACK_ITEM, max_swipes=max_swipes)
+        print("Clicking 'Sauce Labs Backpack - Yellow")
+        self.click(self.YELLOW_BACKPACK_ITEM)
+
+    ###########################################################################################
+
     def select_bike_light(self, max_swipes=30):
         print("Scrolling down to find 'Sauce Labs Bike Light'")
         self.scroll_down_to_element(self.BIKE_LIGHT_ITEM, max_swipes=max_swipes)
@@ -64,22 +108,11 @@ class ProductsPage(BasePage):
         print("Clicking 'Sauce Labs Fleece Jacket - Red")
         self.click(self.RED_FLEECE_ITEM)
 
-    def select_red_backpack(self, max_swipes=30): 
-        print("Scrolling down to find 'Sauce Labs Backpack - Red'")
-        self.scroll_down_to_element(self.RED_BACKPACK_ITEM, max_swipes=max_swipes)
-        print("Clicking 'Sauce Labs Backpack - Red")
-        self.click(self.RED_BACKPACK_ITEM)
-
     def select_red_tshirt(self, max_swipes=30):
         print("Scrolling down to find 'Sauce Labs Bolt T-Shirt - Red'")
         self.scroll_down_to_element(self.RED_TSHIRT_ITEM, max_swipes=max_swipes)
         print("Clicking 'Sauce Labs Bolt T-Shirt - Red")
         self.click(self.RED_TSHIRT_ITEM)
-
-    def click_green_backpack_product(self, timeout=30):
-        print("Clicking on green backpack product")
-        self.click(self.GREEN_BACKPACK_IMAGE)
-        print("Clicked green backpack product")
 
     def click_black_tshirt_image(self, timeout=30):
         print("Will click on the Black TShirt image")

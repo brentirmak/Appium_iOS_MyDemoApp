@@ -11,6 +11,7 @@ class CartPage(BasePage):
     PROCEED_TO_CHECKOUT_BUTTON = (AppiumBy.XPATH,'//XCUIElementTypeButton[@name="ProceedToCheckout"]')
 
     PRETAX_CART_AMOUNT_FOR_ONE_BACKPACK = (AppiumBy.ACCESSIBILITY_ID,'$29.99')
+    PRETAX_CART_AMOUNT_FOR_THIRTY_BACKPACKS = (AppiumBy.ACCESSIBILITY_ID,'$899.70')
     PRETAX_CART_AMOUNT_FOR_FIVE_BIKELIGHTS = (AppiumBy.ACCESSIBILITY_ID,'$49.95')
     PRETAX_CART_AMOUNT_FOR_TWO_TSHIRTS = (AppiumBy.ACCESSIBILITY_ID,'$31.98')
     PRETAX_CART_AMOUNT_FOR_TEN_ONESIES = (AppiumBy.ACCESSIBILITY_ID,'$79.90')
@@ -46,6 +47,12 @@ class CartPage(BasePage):
         print("Will confirm that $29.99 is visible")
         visible = self.is_visible(self.PRETAX_CART_AMOUNT_FOR_ONE_BACKPACK)
         assert visible, f"Expected pretax amount not visible using locator: {self.PRETAX_CART_AMOUNT_FOR_ONE_BACKPACK}"
+        return visible
+
+    def thirty_backpacks_pretax_amount_visible(self, tieout=30):
+        print("Will confirm that $899.70 is visible")
+        visible = self.is_visible(self.PRETAX_CART_AMOUNT_FOR_THIRTY_BACKPACKS)
+        assert visible, f"Expected pretax amount not visible using locator: {self.PRETAX_CART_AMOUNT_FOR_THIRTY_BACKPACKS}"
         return visible
 
     def five_bikelights_pretax_amount_visible(self, timeout=30):
