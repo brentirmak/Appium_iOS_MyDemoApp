@@ -13,7 +13,7 @@ def test_01_SortProductByPrice(driver):
     product_page = ProductsPage(driver)
     product_page.click_product_sort_icon(376, 89)
     product_page.click_ascending_by_price_option()
-    assert product_page.sauce_labs_bolt_tshirt_visible(),"Bolt Tshirt is not visible"
+    assert product_page.sauce_labs_bolt_tshirt_visible("Black"),"Bolt Tshirt is not visible"
     print("Black TShirt image is visible")
     print("Ended test_01_SortProductByPrice transaction")
 
@@ -21,7 +21,7 @@ def test_02_SelectBlackTshirt(driver):
     print("\nStarting test_02_SelectBlackTshirt transaction")
     product_page = ProductsPage(driver)
     tshirt_page = TShirtPage(driver)
-    product_page.click_black_tshirt_image()
+    product_page.select_black_tshirt()
     assert tshirt_page.header_visible("T-Shirt Black"),"Black Tshirt page header is not visible"
     print("Black TShirt header is visible")
     print("Ended test_02_SelectBlackTshirt transaction")

@@ -18,16 +18,21 @@ class ProductsPage(BasePage):
     YELLOW_BACKPACK_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "Backpack - Yellow") or contains(@label, "Backpack - Yellow")]',)
 
     #
+    # TShirt
+    #
+    BLACK_TSHIRT_ITEM = (AppiumBy.IOS_PREDICATE, 'name == "Product Name" AND label == "Sauce Labs Bolt T-Shirt - Black"')
+    BLUE_TSHIRT_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "T-Shirt - Blue") or contains(@label, "T-Shirt - Blue")]',)
+    GREEN_TSHIRT_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "T-Shirt - Green") or contains(@label, "T-Shirt - Green")]',)
+    RED_TSHIRT_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "T-Shirt - Red") or contains(@label, "T-Shirt - Red")]',)
+    YELLOW_TSHIRT_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "T-Shirt - Yellow") or contains(@label, "T-Shirt - Yellow")]',)
+    
+
+    #
     # Fleece
     #
     PINK_FLEECE_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "Fleece Jacket - Pink") or contains(@label, "Fleece Jacket - Pink")]',)
     RED_FLEECE_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "Fleece Jacket - Red") or contains(@label, "Fleece Jacket - Red")]',)
 
-    #
-    # TShirt
-    #
-    RED_TSHIRT_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "T-Shirt - Red") or contains(@label, "T-Shirt - Red")]',)
-    BLACK_TSHIRT_IMAGE = (AppiumBy.IOS_PREDICATE, 'name == "Product Name" AND label == "Sauce Labs Bolt T-Shirt - Black"')
     
     BIKE_LIGHT_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "Bike Light") or contains(@label, "Bike Light")]',)
     ONESIE_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "Onesie") or contains(@label, "Onesie")]',)
@@ -83,6 +88,36 @@ class ProductsPage(BasePage):
         self.click(self.YELLOW_BACKPACK_ITEM)
 
     ###########################################################################################
+    # T-Shirt
+    #
+
+    def select_black_tshirt(self, timeout=30):
+        print("Will click on the Black TShirt image")
+        self.click(self.BLACK_TSHIRT_ITEM)
+        print("Clicked on the Black TShirt image")
+    
+    def select_blue_tshirt(self, timeout=30):
+        print("Will click on the Blue TShirt image")
+        self.click(self.BLUE_TSHIRT_ITEM)
+        print("Clicked on the Blue TShirt image")
+    
+    def select_green_tshirt(self, timeout=30):
+        print("Will click on the Green TShirt image")
+        self.click(self.GREEN_TSHIRT_ITEM)
+        print("Clicked on the Green TShirt image")
+
+    def select_red_tshirt(self, max_swipes=30):
+        print("Scrolling down to find 'Sauce Labs Bolt T-Shirt - Red'")
+        self.scroll_down_to_element(self.RED_TSHIRT_ITEM, max_swipes=max_swipes)
+        print("Clicking 'Sauce Labs Bolt T-Shirt - Red")
+        self.click(self.RED_TSHIRT_IMAGE)
+
+    def select_yellow_tshirt(self, timeout=30):
+        print("Will click on the Black TShirt image")
+        self.click(self.YELLOW_TSHIRT_ITEM)
+        print("Clicked on the Yellow TShirt image")
+    
+    ###########################################################################################
 
     def select_bike_light(self, max_swipes=30):
         print("Scrolling down to find 'Sauce Labs Bike Light'")
@@ -107,17 +142,6 @@ class ProductsPage(BasePage):
         self.scroll_down_to_element(self.RED_FLEECE_ITEM, max_swipes=max_swipes)
         print("Clicking 'Sauce Labs Fleece Jacket - Red")
         self.click(self.RED_FLEECE_ITEM)
-
-    def select_red_tshirt(self, max_swipes=30):
-        print("Scrolling down to find 'Sauce Labs Bolt T-Shirt - Red'")
-        self.scroll_down_to_element(self.RED_TSHIRT_ITEM, max_swipes=max_swipes)
-        print("Clicking 'Sauce Labs Bolt T-Shirt - Red")
-        self.click(self.RED_TSHIRT_ITEM)
-
-    def click_black_tshirt_image(self, timeout=30):
-        print("Will click on the Black TShirt image")
-        self.click(self.BLACK_TSHIRT_IMAGE)
-        print("Clicked on the Black TShirt image")
 
     #
     # Click Misc Icons
@@ -147,10 +171,23 @@ class ProductsPage(BasePage):
     # Assertions
     #
 
-    def sauce_labs_bolt_tshirt_visible(self, timeout=30):
-        print("Will check if the Sauce Labs Bolt Tshirt is visible")
-        return self.is_visible(self.BLACK_TSHIRT_IMAGE)
-    
+    def sauce_labs_bolt_tshirt_visible(self, color, timeout=30):
+        if color == "Black":
+            print("Will check if the Sauce Labs Bolt Tshirt is visible")
+            return self.is_visible(self.BLACK_TSHIRT_ITEM)
+        if color == "Blue":
+            print("Will check if the Sauce Labs Bolt Tshirt is visible")
+            return self.is_visible(self.BLUE_TSHIRT_ITEM)
+        if color == "Green":
+            print("Will check if the Sauce Labs Bolt Tshirt is visible")
+            return self.is_visible(self.GREEN_TSHIRT_ITEM)
+        if color == "Red":
+            print("Will check if the Sauce Labs Bolt Tshirt is visible")
+            return self.is_visible(self.RED_TSHIRT_ITEM)        
+        if color == "Yellow":
+            print("Will check if the Sauce Labs Bolt Tshirt is visible")
+            return self.is_visible(self.YELLOW_TSHIRT_ITEM)
+
     def products_header_visible(self, timeout=30):
         print("Will check if the Products header is visible")
         return self.is_visible(self.PRODUCTS_HEADER)
