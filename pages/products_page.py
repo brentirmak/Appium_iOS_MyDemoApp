@@ -91,31 +91,55 @@ class ProductsPage(BasePage):
     # T-Shirt
     #
 
-    def select_black_tshirt(self, timeout=30):
-        print("Will click on the Black TShirt image")
+    #def select_black_tshirt(self, timeout=30):
+    #    print("Will click on the Black TShirt image")
+    #    self.click(self.BLACK_TSHIRT_ITEM)
+    #    print("Clicked on the Black TShirt image")
+
+    def select_black_tshirt(self, max_swipes=30):
+        print("Scrolling down to find 'Sauce Labs Bolt T-Shirt - Black'")
+        self.scroll_down_to_element(self.BLACK_TSHIRT_ITEM, max_swipes=max_swipes)
+        print("Clicking 'Sauce Labs Bolt T-Shirt - Black")
         self.click(self.BLACK_TSHIRT_ITEM)
-        print("Clicked on the Black TShirt image")
-    
-    def select_blue_tshirt(self, timeout=30):
-        print("Will click on the Blue TShirt image")
+
+    def select_blue_tshirt(self, max_swipes=30):
+        print("Scrolling down to find 'Sauce Labs Bolt T-Shirt - Blue'")
+        self.scroll_down_to_element(self.BLUE_TSHIRT_ITEM, max_swipes=max_swipes)
+        print("Clicking 'Sauce Labs Bolt T-Shirt - Blue")
         self.click(self.BLUE_TSHIRT_ITEM)
-        print("Clicked on the Blue TShirt image")
     
-    def select_green_tshirt(self, timeout=30):
-        print("Will click on the Green TShirt image")
+    #def select_blue_tshirt(self, timeout=30):
+    #    print("Will click on the Blue TShirt image")
+    #    self.click(self.BLUE_TSHIRT_ITEM)
+    #    print("Clicked on the Blue TShirt image")
+    
+    def select_green_tshirt(self, max_swipes=30):
+        print("Scrolling down to find 'Sauce Labs Bolt T-Shirt - Green'")
+        self.scroll_down_to_element(self.GREEN_TSHIRT_ITEM, max_swipes=max_swipes)
+        print("Clicking 'Sauce Labs Bolt T-Shirt - Green")
         self.click(self.GREEN_TSHIRT_ITEM)
-        print("Clicked on the Green TShirt image")
+
+    #def select_green_tshirt(self, timeout=30):
+    #    print("Will click on the Green TShirt image")
+    #    self.click(self.GREEN_TSHIRT_ITEM)
+    #    print("Clicked on the Green TShirt image")
 
     def select_red_tshirt(self, max_swipes=30):
         print("Scrolling down to find 'Sauce Labs Bolt T-Shirt - Red'")
         self.scroll_down_to_element(self.RED_TSHIRT_ITEM, max_swipes=max_swipes)
         print("Clicking 'Sauce Labs Bolt T-Shirt - Red")
-        self.click(self.RED_TSHIRT_IMAGE)
+        self.click(self.RED_TSHIRT_ITEM)
 
-    def select_yellow_tshirt(self, timeout=30):
-        print("Will click on the Black TShirt image")
+    def select_yellow_tshirt(self, max_swipes=30):
+        print("Scrolling down to find 'Sauce Labs Bolt T-Shirt - Yellow'")
+        self.scroll_down_to_element(self.YELLOW_TSHIRT_ITEM, max_swipes=max_swipes)
+        print("Clicking 'Sauce Labs Bolt T-Shirt - Yellow")
         self.click(self.YELLOW_TSHIRT_ITEM)
-        print("Clicked on the Yellow TShirt image")
+
+    #def select_yellow_tshirt(self, timeout=30):
+    #    print("Will click on the Black TShirt image")
+    #    self.click(self.YELLOW_TSHIRT_ITEM)
+    #    print("Clicked on the Yellow TShirt image")
     
     ###########################################################################################
 
