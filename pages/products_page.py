@@ -26,13 +26,15 @@ class ProductsPage(BasePage):
     RED_TSHIRT_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "T-Shirt - Red") or contains(@label, "T-Shirt - Red")]',)
     YELLOW_TSHIRT_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "T-Shirt - Yellow") or contains(@label, "T-Shirt - Yellow")]',)
     
-
     #
     # Fleece
     #
+    BLUE_FLEECE_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "Fleece Jacket - Blue") or contains(@label, "Fleece Jacket - Blue")]',)
+    BROWN_FLEECE_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "Fleece Jacket - Brown") or contains(@label, "Fleece Jacket - Brown")]',)
+    GREEN_FLEECE_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "Fleece Jacket - Green") or contains(@label, "Fleece Jacket - Green")]',)
+    GREY_FLEECE_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "Fleece Jacket - Grey") or contains(@label, "Fleece Jacket - Grey")]',)
     PINK_FLEECE_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "Fleece Jacket - Pink") or contains(@label, "Fleece Jacket - Pink")]',)
     RED_FLEECE_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "Fleece Jacket - Red") or contains(@label, "Fleece Jacket - Red")]',)
-
     
     BIKE_LIGHT_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "Bike Light") or contains(@label, "Bike Light")]',)
     ONESIE_ITEM = (AppiumBy.XPATH,'//*[contains(@name, "Onesie") or contains(@label, "Onesie")]',)
@@ -91,11 +93,6 @@ class ProductsPage(BasePage):
     # T-Shirt
     #
 
-    #def select_black_tshirt(self, timeout=30):
-    #    print("Will click on the Black TShirt image")
-    #    self.click(self.BLACK_TSHIRT_ITEM)
-    #    print("Clicked on the Black TShirt image")
-
     def select_black_tshirt(self, max_swipes=30):
         print("Scrolling down to find 'Sauce Labs Bolt T-Shirt - Black'")
         self.scroll_down_to_element(self.BLACK_TSHIRT_ITEM, max_swipes=max_swipes)
@@ -107,22 +104,12 @@ class ProductsPage(BasePage):
         self.scroll_down_to_element(self.BLUE_TSHIRT_ITEM, max_swipes=max_swipes)
         print("Clicking 'Sauce Labs Bolt T-Shirt - Blue")
         self.click(self.BLUE_TSHIRT_ITEM)
-    
-    #def select_blue_tshirt(self, timeout=30):
-    #    print("Will click on the Blue TShirt image")
-    #    self.click(self.BLUE_TSHIRT_ITEM)
-    #    print("Clicked on the Blue TShirt image")
-    
+        
     def select_green_tshirt(self, max_swipes=30):
         print("Scrolling down to find 'Sauce Labs Bolt T-Shirt - Green'")
         self.scroll_down_to_element(self.GREEN_TSHIRT_ITEM, max_swipes=max_swipes)
         print("Clicking 'Sauce Labs Bolt T-Shirt - Green")
         self.click(self.GREEN_TSHIRT_ITEM)
-
-    #def select_green_tshirt(self, timeout=30):
-    #    print("Will click on the Green TShirt image")
-    #    self.click(self.GREEN_TSHIRT_ITEM)
-    #    print("Clicked on the Green TShirt image")
 
     def select_red_tshirt(self, max_swipes=30):
         print("Scrolling down to find 'Sauce Labs Bolt T-Shirt - Red'")
@@ -135,25 +122,34 @@ class ProductsPage(BasePage):
         self.scroll_down_to_element(self.YELLOW_TSHIRT_ITEM, max_swipes=max_swipes)
         print("Clicking 'Sauce Labs Bolt T-Shirt - Yellow")
         self.click(self.YELLOW_TSHIRT_ITEM)
-
-    #def select_yellow_tshirt(self, timeout=30):
-    #    print("Will click on the Black TShirt image")
-    #    self.click(self.YELLOW_TSHIRT_ITEM)
-    #    print("Clicked on the Yellow TShirt image")
     
     ###########################################################################################
+    # Fleece
+    #
 
-    def select_bike_light(self, max_swipes=30):
-        print("Scrolling down to find 'Sauce Labs Bike Light'")
-        self.scroll_down_to_element(self.BIKE_LIGHT_ITEM, max_swipes=max_swipes)
-        print("Clicking 'Sauce Labs Bike Light'")
-        self.click(self.BIKE_LIGHT_ITEM)
+    def select_blue_fleece(self, max_swipes=30):
+        print("Scrolling down to find 'Sauce Labs Fleece Jacket - Blue'")
+        self.scroll_down_to_element(self.BLUE_FLEECE_ITEM, max_swipes=max_swipes)
+        print("Clicking 'Sauce Labs Fleece Jacket - Blue")
+        self.click(self.BLUE_FLEECE_ITEM)
 
-    def select_onesie(self, max_swipes=30):
-        print("Scrolling down to find 'Sauce Labs Onesie'")
-        self.scroll_down_to_element(self.ONESIE_ITEM, max_swipes=max_swipes)
-        print("Clicking 'Sauce Labs Onesie'")
-        self.click(self.ONESIE_ITEM)
+    def select_brown_fleece(self, max_swipes=30):
+        print("Scrolling down to find 'Sauce Labs Fleece Jacket - Brown'")
+        self.scroll_down_to_element(self.BROWN_FLEECE_ITEM, max_swipes=max_swipes)
+        print("Clicking 'Sauce Labs Fleece Jacket - Brown")
+        self.click(self.BROWN_FLEECE_ITEM)
+
+    def select_green_fleece(self, max_swipes=30):
+        print("Scrolling down to find 'Sauce Labs Fleece Jacket - Green'")
+        self.scroll_down_to_element(self.GREEN_FLEECE_ITEM, max_swipes=max_swipes)
+        print("Clicking 'Sauce Labs Fleece Jacket - Green")
+        self.click(self.GREEN_FLEECE_ITEM)
+
+    def select_grey_fleece(self, max_swipes=30):
+        print("Scrolling down to find 'Sauce Labs Fleece Jacket - Grey'")
+        self.scroll_down_to_element(self.GREY_FLEECE_ITEM, max_swipes=max_swipes)
+        print("Clicking 'Sauce Labs Fleece Jacket - Grey")
+        self.click(self.GREY_FLEECE_ITEM)
 
     def select_pink_fleece(self, max_swipes=30):
         print("Scrolling down to find 'Sauce Labs Fleece Jacket - Pink'")
@@ -166,6 +162,20 @@ class ProductsPage(BasePage):
         self.scroll_down_to_element(self.RED_FLEECE_ITEM, max_swipes=max_swipes)
         print("Clicking 'Sauce Labs Fleece Jacket - Red")
         self.click(self.RED_FLEECE_ITEM)
+
+    #######################################################################################
+
+    def select_bike_light(self, max_swipes=30):
+        print("Scrolling down to find 'Sauce Labs Bike Light'")
+        self.scroll_down_to_element(self.BIKE_LIGHT_ITEM, max_swipes=max_swipes)
+        print("Clicking 'Sauce Labs Bike Light'")
+        self.click(self.BIKE_LIGHT_ITEM)
+
+    def select_onesie(self, max_swipes=30):
+        print("Scrolling down to find 'Sauce Labs Onesie'")
+        self.scroll_down_to_element(self.ONESIE_ITEM, max_swipes=max_swipes)
+        print("Clicking 'Sauce Labs Onesie'")
+        self.click(self.ONESIE_ITEM)
 
     #
     # Click Misc Icons
