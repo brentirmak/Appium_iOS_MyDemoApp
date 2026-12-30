@@ -9,6 +9,7 @@ from pages.backpack_page import BackpackPage
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
 from utils.transaction_logger import execute_transaction
+from selenium.webdriver.support import expected_conditions as EC
 
 def test_01_SelectBlackBackpackProduct(driver):
     print("\nStarting test_01_SelectBlackBackpackProduct transaction")
@@ -29,7 +30,7 @@ def test_03_AddBlackBackpacksToCart(driver):
     print("\nStarting test_02_AddBlackBackpacksToCart transaction")
     backpack_page = BackpackPage(driver)
     backpack_page.click_add_to_cart_button()
-    assert backpack_page.cart_with_items_visible(5), "Cart with 5 items is not visible"
+    assert backpack_page.cart_with_items_visible(5,timeout=30), "Cart with 5 items is not visible"
     backpack_page.click_back_to_products_icon()
     print("Ended test_03_AddBlackBackpacksToCart transaction")
 
@@ -52,7 +53,7 @@ def test_06_AddGreenBackpacksToCart(driver):
     print("\nStarting test_06_AddGreenBackpacksToCart transaction")
     backpack_page = BackpackPage(driver)
     backpack_page.click_add_to_cart_button()
-    assert backpack_page.cart_with_items_visible(10), "Cart with 10 items is not visible"
+    assert backpack_page.cart_with_items_visible(10,timeout=30), "Cart with 10 items is not visible"
     backpack_page.click_back_to_products_icon()
     print("Ended test_06_AddGreenBackpacksToCart transaction")
 
@@ -75,7 +76,7 @@ def test_09_AddOrangeBackpacksToCart(driver):
     print("\nStarting test_09_AddOrangeBackpacksToCart transaction")
     backpack_page = BackpackPage(driver)
     backpack_page.click_add_to_cart_button()
-    assert backpack_page.cart_with_items_visible(15), "Cart with 15 items is not visible"
+    assert backpack_page.cart_with_items_visible(15,timeout=30), "Cart with 15 items is not visible"
     backpack_page.click_back_to_products_icon()
     print("Ended test_09_AddOrangeBackpacksToCart transaction")
 
@@ -98,7 +99,7 @@ def test_12_AddRedBackpacksToCart(driver):
     print("\nStarting test_12_AddRedBackpacksToCart transaction")
     backpack_page = BackpackPage(driver)
     backpack_page.click_add_to_cart_button()
-    assert backpack_page.cart_with_items_visible(20), "Cart with 20 items is not visible"
+    assert backpack_page.cart_with_items_visible(20,timeout=30), "Cart with 20 items is not visible"
     backpack_page.click_back_to_products_icon()
     print("Ended test_12_AddRedBackpacksToCart transaction")
 
@@ -121,7 +122,7 @@ def test_15_AddVioletBackpacksToCart(driver):
     print("\nStarting test_15_AddVioletBackpacksToCart transaction")
     backpack_page = BackpackPage(driver)
     backpack_page.click_add_to_cart_button()
-    assert backpack_page.cart_with_items_visible(25), "Cart with 25 items is not visible"
+    assert backpack_page.cart_with_items_visible(25,timeout=30), "Cart with 25 items is not visible"
     backpack_page.click_back_to_products_icon()
     print("Ended test_15_AddVioletBackpacksToCart transaction")
 
@@ -144,7 +145,7 @@ def test_18_AddYellowBackpacksToCart(driver):
     print("\nStarting test_18_AddYellowBackpacksToCart transaction")
     backpack_page = BackpackPage(driver)
     backpack_page.click_add_to_cart_button()
-    assert backpack_page.cart_with_items_visible(30), "Cart with 30 items is not visible"
+    assert backpack_page.cart_with_items_visible(30,timeout=30), "Cart with 30 items is not visible"
     backpack_page.click_back_to_products_icon()
     print("Ended test_18_AddYellowBackpacksToCart transaction")
 
