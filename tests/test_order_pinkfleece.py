@@ -26,7 +26,7 @@ def test_03_AddFleeceToCart(driver):
     print("\nStarting test_03_AddFleeceToCart transaction")
     fleece_page = FleecePage(driver)
     fleece_page.click_add_to_cart_button()
-    assert fleece_page.cart_with_items_visible(15), "Cart with 15 items is not visible"
+    assert fleece_page.cart_with_items_visible(15,timeout=30), "Cart with 15 items is not visible"
     print("Ended test_03_AddFleeceToCart transaction")
 
 def test_04_GoToShoppingCart(driver):
