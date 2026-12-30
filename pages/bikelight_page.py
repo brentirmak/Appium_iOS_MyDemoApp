@@ -2,23 +2,15 @@ from appium.webdriver.common.appiumby import AppiumBy
 from pages.base_page import BasePage
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import TimeoutException
 
 class BikeLightPage(BasePage):
 
-    BIKE_LIGHT_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Bike Light"]')
-    
-    CART_WITH_ONE_ITEM = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="1"]')
-    CART_WITH_TWO_ITEMS = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="2"]')
-    CART_WITH_FIVE_ITEMS = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="5"]')
-    CART_WITH_TEN_ITEMS = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="10"]')
-    CART_WITH_FIFTEEN_ITEMS = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="15"]')
-    CART_WITH_THIRTY_ITEMS = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="30"]')
-
+    BIKE_LIGHT_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Bike Light"]')    
     BACK_TO_PRODUCTS_LINK = (AppiumBy.XPATH,'//XCUIElementTypeOther[@name="ProductDetails-screen"]/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeButton')
     ADD_TO_CART_BUTTON = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Add To Cart"]')
     PLUS_ICON = (AppiumBy.ACCESSIBILITY_ID,'AddPlus Icons')
     QUANTITY = (AppiumBy.ACCESSIBILITY_ID,'Amount')
-
 
     #
     # Select Product / Add to Cart / Go Back
@@ -63,23 +55,16 @@ class BikeLightPage(BasePage):
         return value
 
     def cart_with_items_visible(self, expected_items, timeout=30):
-        print(f"Will confirm that the cart with {expected_items} item is visible")
+        print(f"Will confirm that the cart with {expected_items} items is visible")
 
-        if expected_items == 1:
-            cart_value = self.CART_WITH_ONE_ITEM            
-        if expected_items == 2:
-            cart_value = self.CART_WITH_TWO_ITEMS
-        if expected_items == 5:
-            cart_value = self.CART_WITH_FIVE_ITEMS
-        if expected_items == 10:
-            cart_value = self.CART_WITH_TEN_ITEMS
-        if expected_items == 15:
-            cart_value = self.CART_WITH_FIFTEEN_ITEMS
-        if expected_items == 30:
-            cart_value = self.CART_WITH_THIRTY_ITEMS
-        
+        cart_locator = (AppiumBy.XPATH,
+            f'//XCUIElementTypeStaticText[@name="{expected_items}"]'
+        )
+
         try:
-            self.driver.find_element(*cart_value)
+            WebDriverWait(self.driver, timeout).until(
+                EC.presence_of_element_located(cart_locator)
+            )
             return True
-        except Exception:
+        except TimeoutException:
             return False

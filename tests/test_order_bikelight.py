@@ -23,7 +23,7 @@ def test_02_AddFiveBikeLightsToCart(driver):
     bike_light_page.click_plus_icon(5)
     bike_light_page.quantity_value(5) 
     bike_light_page.click_add_to_cart_button()
-    assert bike_light_page.cart_with_items_visible(5), "Cart with 5 items is not visible"
+    assert bike_light_page.cart_with_items_visible(5,timeout=30), "Cart with 5 items is not visible"
     print("Ended test_02_AddFiveBikeLightsToCart transaction")
 
 def test_03_GoToShoppingCart(driver):
