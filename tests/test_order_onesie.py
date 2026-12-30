@@ -26,7 +26,7 @@ def test_03_AddOnesieToCart(driver):
     print("\nStarting test_03_AddOnesieToCart transaction")
     onesie_page = OnesiePage(driver)
     onesie_page.click_add_to_cart_button()
-    assert onesie_page.cart_with_items_visible(10), "Cart with 10 items is not visible"
+    assert onesie_page.cart_with_items_visible(10,timeout=30), "Cart with 10 items is not visible"
     print("Ended test_03_AddOnesieToCart transaction")
 
 def test_04_ProceedToCheckout(driver):

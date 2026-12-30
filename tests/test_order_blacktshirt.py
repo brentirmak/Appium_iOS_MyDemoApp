@@ -40,7 +40,6 @@ def test_04_AddBlackTshirtsToCart(driver):
     tshirt_page.click_plus_icon(2)
     tshirt_page.quantity_value(2) 
     tshirt_page.click_add_to_cart_button()
-    #assert tshirt_page.cart_with_items_visible(2), "Cart with 2 items is not visible"
     assert tshirt_page.cart_with_items_visible(2,timeout=30), "Cart with 2 items is not visible"
     print("Cart with two items is visible")
     print("Added Black TShirts to cart")
