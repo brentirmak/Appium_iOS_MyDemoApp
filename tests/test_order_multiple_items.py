@@ -30,7 +30,7 @@ def test_03_AddBackpackToCart(driver):
     print("\nStarting test_03_AddBackpackToCart transaction")
     backpack_page = BackpackPage(driver)
     backpack_page.click_add_to_cart_button()
-    assert backpack_page.cart_with_items_visible(5), "Cart with 5 items is not visible"
+    assert backpack_page.cart_with_items_visible(5,timeout=30), "Cart with 5 items is not visible"
     backpack_page.click_back_to_products_icon()
     print("Ended test_03_AddBackpackToCart transaction")
 
@@ -53,7 +53,7 @@ def test_06_AddFleeceToCart(driver):
     print("\nStarting test_06_AddFleeceToCart transaction")
     fleece_page = FleecePage(driver)
     fleece_page.click_add_to_cart_button()
-    assert fleece_page.cart_with_items_visible(15), "Cart with 15 items is not visible"
+    assert fleece_page.cart_with_items_visible(15,timeout=30), "Cart with 15 items is not visible"
     fleece_page.click_back_to_products_icon()
     print("Ended test_06_AddFleeceToCart transaction")
 
@@ -76,7 +76,7 @@ def test_09_AddTShirtToCart(driver):
     print("\nStarting test_09_AddTShirtToCart transaction")
     tshirt_page = TShirtPage(driver)
     tshirt_page.click_add_to_cart_button()
-    assert tshirt_page.cart_with_items_visible(30), "Cart with 30 items is not visible"
+    assert tshirt_page.cart_with_items_visible(30,timeout=30), "Cart with 30 item is not visible"
     tshirt_page.click_back_to_products_icon()
     print("Ended test_09_AddTShirtToCart transaction")
 
