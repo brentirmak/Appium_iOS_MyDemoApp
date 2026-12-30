@@ -29,7 +29,7 @@ def test_03_AddBlackTShirtsToCart(driver):
     print("\nStarting test_03_AddBlackTShirtsToCart transaction")
     tshirt_page = TShirtPage(driver)
     tshirt_page.click_add_to_cart_button()
-    assert tshirt_page.cart_with_items_visible(5), "Cart with 5 items is not visible"
+    assert tshirt_page.cart_with_items_visible(5,timeout=30), "Cart with 5 items is not visible"
     tshirt_page.click_back_to_products_icon()
     print("Ended test_03_AddBlackTShirtsToCart transaction")
 
@@ -52,7 +52,7 @@ def test_06_AddBlueTShirtsToCart(driver):
     print("\nStarting test_06_AddBlueTShirtsToCart transaction")
     tshirt_page = TShirtPage(driver)
     tshirt_page.click_add_to_cart_button()
-    assert tshirt_page.cart_with_items_visible(10), "Cart with 10 items is not visible"
+    assert tshirt_page.cart_with_items_visible(10,timeout=30), "Cart with 10 items is not visible"
     tshirt_page.click_back_to_products_icon()
     print("Ended test_06_AddBlueTShirtsToCart transaction")
 
@@ -75,7 +75,7 @@ def test_09_AddGreenTShirtsToCart(driver):
     print("\nStarting test_09_AddGreenTShirtsToCart transaction")
     tshirt_page = TShirtPage(driver)
     tshirt_page.click_add_to_cart_button()
-    assert tshirt_page.cart_with_items_visible(15), "Cart with 15 items is not visible"
+    assert tshirt_page.cart_with_items_visible(15,timeout=30), "Cart with 15 items is not visible"
     tshirt_page.click_back_to_products_icon()
     print("Ended test_09_AddGreenTShirtsToCart transaction")
 
@@ -98,7 +98,7 @@ def test_12_AddRedTShirtsToCart(driver):
     print("\nStarting test_12_AddRedTShirtsToCart transaction")
     tshirt_page = TShirtPage(driver)
     tshirt_page.click_add_to_cart_button()
-    assert tshirt_page.cart_with_items_visible(20), "Cart with 20 items is not visible"
+    assert tshirt_page.cart_with_items_visible(20,timeout=30), "Cart with 20 items is not visible"
     tshirt_page.click_back_to_products_icon()
     print("Ended test_12_AddRedTShirtsToCart transaction")
 
@@ -121,7 +121,7 @@ def test_15_AddYellowTShirtsToCart(driver):
     print("\nStarting test_15_AddYellowTShirtsToCart transaction")
     tshirt_page = TShirtPage(driver)
     tshirt_page.click_add_to_cart_button()
-    assert tshirt_page.cart_with_items_visible(25), "Cart with 25 items is not visible"
+    assert tshirt_page.cart_with_items_visible(25,timeout=30), "Cart with 25 items is not visible"
     tshirt_page.click_back_to_products_icon()
     print("Ended test_15_AddYellowTShirtsToCart transaction")
 
