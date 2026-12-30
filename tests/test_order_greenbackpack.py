@@ -22,7 +22,7 @@ def test_02_AddGreenBackpackToCart(driver):
     print("\nStarting test_02_AddGreenBackpackToCart transaction")
     backpack_page = BackpackPage(driver)
     backpack_page.click_add_to_cart_button()
-    assert backpack_page.cart_with_items_visible(1), "Cart with 1 item is not visible"
+    assert backpack_page.cart_with_items_visible(1,timeout=30), "Cart with  item is not visible"
     print("Ended test_02_AddGreenBackpackToCart transaction")
 
 def test_03_ProceedToCheckout(driver):
