@@ -15,7 +15,7 @@ def test_01_SelectBlackTShirtProduct(driver):
     product_page = ProductsPage(driver)
     tshirt_page = TShirtPage(driver)
     product_page.select_black_tshirt()
-    assert tshirt_page.header_visible("T-Shirt Black"), "T-Shirt page header is not visible"
+    assert tshirt_page.header_visible("T-Shirt - Black"), "T-Shirt page header is not visible"
     print("Ended test_01_SelectBlackTShirtProduct transaction")
 
 def test_02_SetBlackTShirtQuantity(driver):
@@ -38,7 +38,7 @@ def test_04_SelectBlueTShirtProduct(driver):
     product_page = ProductsPage(driver)
     tshirt_page = TShirtPage(driver)
     product_page.select_blue_tshirt()
-    assert tshirt_page.header_visible("T-Shirt Blue"), "T-shirt page header is not visible"
+    assert tshirt_page.header_visible("T-Shirt - Blue"), "T-shirt page header is not visible"
     print("Ended test_04_SelectBlueTShirtProduct transaction")
 
 def test_05_SetBlueTShirtQuantity(driver):
@@ -61,7 +61,7 @@ def test_07_SelectGreenTShirtProduct(driver):
     product_page = ProductsPage(driver)
     tshirt_page = TShirtPage(driver)
     product_page.select_green_tshirt()
-    assert tshirt_page.header_visible("T-Shirt Green"), "T-Shirt page header is not visible"
+    assert tshirt_page.header_visible("T-Shirt - Green"), "T-Shirt page header is not visible"
     print("Ended test_07_SelectGreenTShirtProduct transaction")
 
 def test_08_SetGreenTShirtQuantity(driver):
@@ -84,7 +84,7 @@ def test_10_SelectRedTShirtProduct(driver):
     product_page = ProductsPage(driver)
     tshirt_page = TShirtPage(driver)
     product_page.select_red_tshirt()
-    assert tshirt_page.header_visible("T-Shirt Red"), "T-Shirt page header is not visible"
+    assert tshirt_page.header_visible("T-Shirt - Red"), "T-Shirt page header is not visible"
     print("Ended test_10_SelectRedTShirtProduct transaction")
 
 def test_11_SetRedTShirtQuantity(driver):
@@ -107,7 +107,7 @@ def test_13_SelectYellowTShirtProduct(driver):
     product_page = ProductsPage(driver)
     tshirt_page = TShirtPage(driver)
     product_page.select_yellow_tshirt()
-    assert tshirt_page.header_visible("T-Shirt Yellow"), "T-Shirt page header is not visible"
+    assert tshirt_page.header_visible("T-Shirt - Yellow"), "T-Shirt page header is not visible"
     print("Ended test_13_SelectYellowTShirtProduct transaction")
 
 def test_14_SetYellowBackpackQuantity(driver):

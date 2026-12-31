@@ -5,12 +5,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
 
 class TShirtPage(BasePage):
-
-    BLACK_TSHIRT_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Bolt T-Shirt - Black"]')
-    BLUE_TSHIRT_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Bolt T-Shirt - Blue"]')
-    GREEN_TSHIRT_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Bolt T-Shirt - Green"]')
-    RED_TSHIRT_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Bolt T-Shirt - Red"]')
-    YELLOW_TSHIRT_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Bolt T-Shirt - Yellow"]')    
+    
     ADD_TO_CART_BUTTON = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Add To Cart"]')
     PRODUCT_DESCRIPTION = (AppiumBy.XPATH,'//XCUIElementTypeTextView[@value="Get your testing superhero on with the Sauce Labs bolt T-Shirt. From American Apparel, 100% ringspun combed cotton gray red bolt."]')
     PRODUCT_QUANTITY_FIELD = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Amount"]')
@@ -52,33 +47,17 @@ class TShirtPage(BasePage):
         return value
 
     def header_visible(self, product_name, timeout=30):
-        if product_name == "T-Shirt Black":
-            print("Will confirm that the T-Shirt Black page header is visible")
-            return self.is_visible(self.BLACK_TSHIRT_HEADER)
-        if product_name == "T-Shirt Blue":
-            print("Will confirm that the T-Shirt Blue page header is visible")
-            return self.is_visible(self.BLUE_TSHIRT_HEADER)
-        if product_name == "T-Shirt Green":
-            print("Will confirm that the T-Shirt Green page header is visible")
-            return self.is_visible(self.GREEN_TSHIRT_HEADER)
-        if product_name == "T-Shirt Red":
-            print("Will confirm that the T-Shirt Red page header is visible")
-            return self.is_visible(self.RED_TSHIRT_HEADER)
-        elif product_name == "T-Shirt Yellow":
-            print("Will confirm that the T-Shirt Yellow page header is visible")
-            return self.is_visible(self.YELLOW_TSHIRT_HEADER)
-
+        print(f"Will confirm that the {product_name} page header is visible")
+        locator = (AppiumBy.XPATH, f'//XCUIElementTypeStaticText[@name="Sauce Labs Bolt {product_name}"]')
+        return self.is_visible(locator, timeout=timeout)
+            
     def cart_with_items_visible(self, expected_items, timeout=30):
         print(f"Will confirm that the cart with {expected_items} items is visible")
 
-        cart_locator = (AppiumBy.XPATH,
-            f'//XCUIElementTypeStaticText[@name="{expected_items}"]'
-        )
+        cart_locator = (AppiumBy.XPATH, f'//XCUIElementTypeStaticText[@name="{expected_items}"]')
 
         try:
-            WebDriverWait(self.driver, timeout).until(
-                EC.presence_of_element_located(cart_locator)
-            )
+            WebDriverWait(self.driver, timeout).until(EC.presence_of_element_located(cart_locator))
             return True
         except TimeoutException:
             return False
