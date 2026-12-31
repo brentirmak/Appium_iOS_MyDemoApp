@@ -1,5 +1,5 @@
 #
-# 12/1/26 - 16 trxs
+# 12/31/26 - 10 trxs
 #
 from pages.menu_page import MenuPage
 from pages.login_page import LoginPage
@@ -7,7 +7,6 @@ from pages.products_page import ProductsPage
 from pages.bikelight_page import BikeLightPage
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
-from utils.transaction_logger import execute_transaction
 
 def test_01_GoToBikeLightProductPage(driver):
     print("\nStarting test_01_GoToBikeLightProductPage transaction")

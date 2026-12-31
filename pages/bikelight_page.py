@@ -6,7 +6,6 @@ from selenium.common.exceptions import TimeoutException
 
 class BikeLightPage(BasePage):
 
-    BIKE_LIGHT_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Bike Light"]')    
     BACK_TO_PRODUCTS_LINK = (AppiumBy.XPATH,'//XCUIElementTypeOther[@name="ProductDetails-screen"]/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeButton')
     ADD_TO_CART_BUTTON = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Add To Cart"]')
     PLUS_ICON = (AppiumBy.ACCESSIBILITY_ID,'AddPlus Icons')
@@ -39,11 +38,11 @@ class BikeLightPage(BasePage):
     #  
     # Assertions / Validations
     #
-
+        
     def header_visible(self, product_name, timeout=30):
-        if product_name == "Bike Light":
-            print("Will confirm that the Bike Light page header is visible")
-            return self.is_visible(self.BIKE_LIGHT_HEADER)
+        print(f"Will confirm that the {product_name} page header is visible")
+        locator = (AppiumBy.XPATH, f'//XCUIElementTypeStaticText[@name="Sauce Labs {product_name}"]')
+        return self.is_visible(locator, timeout=timeout)
 
     def quantity_value(self, expected_value, timeout=30):
         print("Will return the quantity of the backpacks")
@@ -57,9 +56,7 @@ class BikeLightPage(BasePage):
     def cart_with_items_visible(self, expected_items, timeout=30):
         print(f"Will confirm that the cart with {expected_items} items is visible")
 
-        cart_locator = (AppiumBy.XPATH,
-            f'//XCUIElementTypeStaticText[@name="{expected_items}"]'
-        )
+        cart_locator = (AppiumBy.XPATH,f'//XCUIElementTypeStaticText[@name="{expected_items}"]')
 
         try:
             WebDriverWait(self.driver, timeout).until(
