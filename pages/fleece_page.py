@@ -5,13 +5,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
 
 class FleecePage(BasePage):
-
-    BLUE_FLEECE_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Fleece Jacket - Blue"]')
-    BROWN_FLEECE_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Fleece Jacket - Brown"]')
-    GREEN_FLEECE_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Fleece Jacket - Green"]')
-    GREY_FLEECE_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Fleece Jacket - Grey"]')
-    PINK_FLEECE_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Fleece Jacket - Pink"]')
-    RED_FLEECE_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Fleece Jacket - Red"]')    
+    
     BACK_TO_PRODUCTS_LINK = (AppiumBy.XPATH,'//XCUIElementTypeOther[@name="ProductDetails-screen"]/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeButton')
     ADD_TO_CART_BUTTON = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Add To Cart"]')
     PLUS_ICON = (AppiumBy.ACCESSIBILITY_ID,'AddPlus Icons')
@@ -44,27 +38,12 @@ class FleecePage(BasePage):
     #
     # Assertions / Validations
     #
-
+            
     def header_visible(self, product_name, timeout=30):
-        if product_name == "Blue Fleece":
-            print("Will confirm that the Blue Fleece page header is visible")
-            return self.is_visible(self.BLUE_FLEECE_HEADER)
-        if product_name == "Brown Fleece":
-            print("Will confirm that the Brown Fleece page header is visible")
-            return self.is_visible(self.BROWN_FLEECE_HEADER)
-        if product_name == "Green Fleece":
-            print("Will confirm that the Green Fleece page header is visible")
-            return self.is_visible(self.GREEN_FLEECE_HEADER)
-        if product_name == "Grey Fleece":
-            print("Will confirm that the Grey Fleece page header is visible")
-            return self.is_visible(self.GREY_FLEECE_HEADER)
-        if product_name == "Pink Fleece":
-            print("Will confirm that the Pink Fleece page header is visible")
-            return self.is_visible(self.PINK_FLEECE_HEADER)
-        if product_name == "Red Fleece":
-            print("Will confirm that the Red Fleece page header is visible")
-            return self.is_visible(self.RED_FLEECE_HEADER)
-        
+        print(f"Will confirm that the {product_name} page header is visible")
+        locator = (AppiumBy.XPATH, f'//XCUIElementTypeStaticText[@name="Sauce Labs {product_name}"]')
+        return self.is_visible(locator, timeout=timeout)
+    
     def quantity_value(self, expected_value, timeout=30):
         print("Will return the quantity of the fleeces")
         element = WebDriverWait(self.driver, timeout).until(EC.presence_of_element_located(self.QUANTITY))
@@ -77,9 +56,7 @@ class FleecePage(BasePage):
     def cart_with_items_visible(self, expected_items, timeout=30):
         print(f"Will confirm that the cart with {expected_items} items is visible")
 
-        cart_locator = (AppiumBy.XPATH,
-            f'//XCUIElementTypeStaticText[@name="{expected_items}"]'
-        )
+        cart_locator = (AppiumBy.XPATH,f'//XCUIElementTypeStaticText[@name="{expected_items}"]')
 
         try:
             WebDriverWait(self.driver, timeout).until(
