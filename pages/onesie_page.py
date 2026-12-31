@@ -6,16 +6,15 @@ from selenium.common.exceptions import TimeoutException
 
 class OnesiePage(BasePage):
 
-    ONESIE_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Onesie"]')
     BACK_TO_PRODUCTS_LINK = (AppiumBy.XPATH,'//XCUIElementTypeOther[@name="ProductDetails-screen"]/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeButton')
     ADD_TO_CART_BUTTON = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Add To Cart"]')
     PLUS_ICON = (AppiumBy.ACCESSIBILITY_ID,'AddPlus Icons')
     QUANTITY = (AppiumBy.ACCESSIBILITY_ID,'Amount')
 
     def header_visible(self, product_name, timeout=30):
-        if product_name == "Onesie":
-            print("Will confirm that the Onesie page header is visible")
-            return self.is_visible(self.ONESIE_HEADER)
+        print(f"Will confirm that the {product_name} page header is visible")
+        locator = (AppiumBy.XPATH, f'//XCUIElementTypeStaticText[@name="Sauce Labs {product_name}"]')
+        return self.is_visible(locator, timeout=timeout)
 
     def click_plus_icon(self, number_of_plus_clicks, timeout=30):
         print(f"Will click on the plus icon {number_of_plus_clicks} times")
