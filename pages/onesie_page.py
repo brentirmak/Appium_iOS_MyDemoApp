@@ -44,14 +44,10 @@ class OnesiePage(BasePage):
     def cart_with_items_visible(self, expected_items, timeout=30):
         print(f"Will confirm that the cart with {expected_items} items is visible")
 
-        cart_locator = (AppiumBy.XPATH,
-            f'//XCUIElementTypeStaticText[@name="{expected_items}"]'
-        )
+        cart_locator = (AppiumBy.XPATH,f'//XCUIElementTypeStaticText[@name="{expected_items}"]')
 
         try:
-            WebDriverWait(self.driver, timeout).until(
-                EC.presence_of_element_located(cart_locator)
-            )
+            WebDriverWait(self.driver, timeout).until(EC.presence_of_element_located(cart_locator))
             return True
         except TimeoutException:
             return False

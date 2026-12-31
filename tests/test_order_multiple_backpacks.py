@@ -1,5 +1,5 @@
 #
-# 12/1/26 - 8 trxs
+# 12/31/26 - 24 trxs
 #
 
 from pages.menu_page import MenuPage
@@ -8,7 +8,6 @@ from pages.products_page import ProductsPage
 from pages.backpack_page import BackpackPage
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
-from utils.transaction_logger import execute_transaction
 from selenium.webdriver.support import expected_conditions as EC
 
 def test_01_SelectBlackBackpackProduct(driver):

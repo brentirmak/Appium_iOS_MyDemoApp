@@ -1,5 +1,5 @@
 #
-# 12/1/26 - 16 trxs
+# 12/31/26 - 16 trxs
 #
 from pages.menu_page import MenuPage
 from pages.login_page import LoginPage
@@ -9,7 +9,6 @@ from pages.fleece_page import FleecePage
 from pages.tshirt_page import TShirtPage
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
-from utils.transaction_logger import execute_transaction
 
 def test_01_SelectRedBackpackProduct(driver):
     print("\nStarting test_01_SelectRedBackpackProduct transaction")
@@ -62,7 +61,7 @@ def test_07_SelectRedTShirtProduct(driver):
     tshirt_page = TShirtPage(driver)
     product_page = ProductsPage(driver)
     product_page.select_red_tshirt()
-    assert tshirt_page.header_visible("T-Shirt Red"), "T-Shirt Red page header is not visible"
+    assert tshirt_page.header_visible("T-Shirt - Red"), "T-Shirt Red page header is not visible"
     print("Ended test_07_SelectRedTShirtProduct transaction")
 
 def test_08_SetRedTShirtQuantity(driver):

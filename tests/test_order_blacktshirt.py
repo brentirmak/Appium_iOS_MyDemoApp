@@ -1,12 +1,13 @@
+#
+# 12/31/26 - 10 trxs
+#
 from pages.menu_page import MenuPage
 from pages.login_page import LoginPage
 from pages.products_page import ProductsPage
 from pages.tshirt_page import TShirtPage
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
-from utils.transaction_logger import execute_transaction
 #from pathlib import Path
-
 
 def test_01_SortProductByPrice(driver):
     print("\nStarting test_01_SortProductByPrice transaction")

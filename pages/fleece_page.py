@@ -59,9 +59,7 @@ class FleecePage(BasePage):
         cart_locator = (AppiumBy.XPATH,f'//XCUIElementTypeStaticText[@name="{expected_items}"]')
 
         try:
-            WebDriverWait(self.driver, timeout).until(
-                EC.presence_of_element_located(cart_locator)
-            )
+            WebDriverWait(self.driver, timeout).until(EC.presence_of_element_located(cart_locator))
             return True
         except TimeoutException:
             return False

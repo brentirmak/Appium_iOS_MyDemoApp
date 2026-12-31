@@ -1,5 +1,5 @@
 #
-# 12/1/26 - 11 transactions
+# 12/31/26 - 11 transactions
 #
 from pages.home_page import HomePage
 from pages.menu_page import MenuPage
@@ -14,8 +14,6 @@ from pages.about_page import AboutPage
 from pages.faceid_page import FaceIDPage
 from pages.login_page import LoginPage
 from pages.products_page import ProductsPage
-from utils.transaction_logger import execute_transaction
-from utils.retry import retry_action
 import time
 
 
