@@ -22,7 +22,7 @@ def test_02_SelectBlackTshirt(driver):
     product_page = ProductsPage(driver)
     tshirt_page = TShirtPage(driver)
     product_page.select_black_tshirt()
-    assert tshirt_page.header_visible("T-Shirt Black"),"Black Tshirt page header is not visible"
+    assert tshirt_page.header_visible("T-Shirt - Black"), "T-Shirt page header is not visible"
     print("Black TShirt header is visible")
     print("Ended test_02_SelectBlackTshirt transaction")
 
