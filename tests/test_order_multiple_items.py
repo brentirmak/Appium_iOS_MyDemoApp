@@ -16,7 +16,7 @@ def test_01_SelectRedBackpackProduct(driver):
     product_page = ProductsPage(driver)
     backpack_page = BackpackPage(driver)
     product_page.select_red_backpack()
-    assert backpack_page.header_visible("Red Backpack"), "Backpack page header is not visible"
+    assert backpack_page.header_visible("Backpack - Red"), "Backpack page header is not visible"
     print("Ended test_01_SelectRedBackpackProduct transaction")
 
 def test_02_SetRedBackpackQuantity(driver):
@@ -39,7 +39,7 @@ def test_04_SelectRedFleeceProduct(driver):
     fleece_page = FleecePage(driver)
     product_page = ProductsPage(driver)
     product_page.select_red_fleece()
-    assert fleece_page.header_visible("Red Fleece"), "Fleece page header is not visible"
+    assert fleece_page.header_visible("Fleece Jacket - Red"), "Fleece page header is not visible"
     print("Ended test_04_SelectRedFleeceProduct transaction")
 
 def test_05_SetRedFleeceQuantity(driver):
