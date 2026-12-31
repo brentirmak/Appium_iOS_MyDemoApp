@@ -5,13 +5,6 @@ from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.support import expected_conditions as EC
 
 class BackpackPage(BasePage):
-
-    GREEN_BACKBACK_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Backpack - Green"]')
-    BLACK_BACKBACK_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Backpack - Black"]')
-    RED_BACKBACK_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Backpack - Red"]')
-    ORANGE_BACKBACK_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Backpack - Orange"]')
-    YELLOW_BACKBACK_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Backpack - Yellow"]')
-    VIOLET_BACKBACK_HEADER = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Sauce Labs Backpack - Violet"]')
     BACK_TO_PRODUCTS_LINK = (AppiumBy.XPATH,'//XCUIElementTypeOther[@name="ProductDetails-screen"]/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeButton')
     ADD_TO_CART_BUTTON = (AppiumBy.XPATH,'//XCUIElementTypeStaticText[@name="Add To Cart"]')
     PLUS_ICON = (AppiumBy.ACCESSIBILITY_ID,'AddPlus Icons')
@@ -46,24 +39,9 @@ class BackpackPage(BasePage):
     #
 
     def header_visible(self, product_name, timeout=30):
-        if product_name == "Black Backpack":
-            print("Will confirm that the Black Backpage page header is visible")
-            return self.is_visible(self.BLACK_BACKBACK_HEADER)
-        elif product_name == "Green Backpack":
-            print("Will confirm that the Green Backpage page header is visible")
-            return self.is_visible(self.GREEN_BACKBACK_HEADER)
-        elif product_name == "Red Backpack":
-            print("Will confirm that the Red Backpage page header is visible")
-            return self.is_visible(self.RED_BACKBACK_HEADER)
-        elif product_name == "Yellow Backpack":
-            print("Will confirm that the Yellow Backpage page header is visible")
-            return self.is_visible(self.YELLOW_BACKBACK_HEADER)        
-        elif product_name == "Violet Backpack":
-            print("Will confirm that the Violet Backpage page header is visible")
-            return self.is_visible(self.VIOLET_BACKBACK_HEADER)
-        elif product_name == "Orange Backpack":
-            print("Will confirm that the Orange Backpage page header is visible")
-            return self.is_visible(self.ORANGE_BACKBACK_HEADER)
+        print(f"Will confirm that the {product_name} page header is visible")
+        locator = (AppiumBy.XPATH, f'//XCUIElementTypeStaticText[@name="Sauce Labs {product_name}"]')
+        return self.is_visible(locator, timeout=timeout)
 
     def quantity_value(self, expected_value, timeout=30):
         print("Will return the quantity of the backpacks")
