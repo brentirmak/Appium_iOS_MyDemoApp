@@ -12,7 +12,7 @@ def test_01_SelectPinkFleeceProduct(driver):
     product_page = ProductsPage(driver)
     fleece_page = FleecePage(driver)
     product_page.select_pink_fleece()
-    assert fleece_page.header_visible("Pink Fleece"), "Fleece page header is not visible"
+    assert fleece_page.header_visible("Fleece Jacket - Pink"), "Fleece page header is not visible"
     print("Ended test_01_SelectPinkFleeceProduct transaction")
 
 def test_02_SetPinkFleeceQuantity(driver):
