@@ -15,7 +15,7 @@ def test_01_SelectBlueFleeceProduct(driver):
     product_page = ProductsPage(driver)
     fleece_page = FleecePage(driver)
     product_page.select_blue_fleece()
-    assert fleece_page.header_visible("Blue Fleece"), "Fleece page header is not visible"
+    assert fleece_page.header_visible("Fleece Jacket - Blue"), "Fleece page header is not visible"
     print("Ended test_01_SelectBlueFleeceProduct transaction")
 
 def test_02_SetBlueFleeceQuantity(driver):
@@ -38,7 +38,7 @@ def test_04_SelectBrownFleeceProduct(driver):
     product_page = ProductsPage(driver)
     fleece_page = FleecePage(driver)
     product_page.select_brown_fleece()
-    assert fleece_page.header_visible("Brown Fleece"), "Fleece page header is not visible"
+    assert fleece_page.header_visible("Fleece Jacket - Brown"), "Fleece page header is not visible"
     print("Ended test_04_SelectBrownFleeceProduct transaction")
 
 def test_05_SetBrownFleeceQuantity(driver):
@@ -61,7 +61,7 @@ def test_07_SelectGreenFleeceProduct(driver):
     product_page = ProductsPage(driver)
     fleece_page = FleecePage(driver)
     product_page.select_green_fleece()
-    assert fleece_page.header_visible("Green Fleece"), "Fleece page header is not visible"
+    assert fleece_page.header_visible("Fleece Jacket - Green"), "Fleece page header is not visible"
     print("Ended test_07_SelectGreenFleeceProduct transaction")
 
 def test_08_SetGreenFleeceQuantity(driver):
@@ -84,7 +84,7 @@ def test_10_SelectGreyFleeceProduct(driver):
     product_page = ProductsPage(driver)
     fleece_page = FleecePage(driver)
     product_page.select_grey_fleece()
-    assert fleece_page.header_visible("Grey Fleece"), "Fleece page header is not visible"
+    assert fleece_page.header_visible("Fleece Jacket - Grey"), "Fleece page header is not visible"
     print("Ended test_10_SelectGreyFleeceProduct transaction")
 
 def test_11_SetGreyFleeceQuantity(driver):
@@ -107,7 +107,7 @@ def test_13_SelectRedFleeceProduct(driver):
     product_page = ProductsPage(driver)
     fleece_page = FleecePage(driver)
     product_page.select_red_fleece()
-    assert fleece_page.header_visible("Red Fleece"), "Fleece page header is not visible"
+    assert fleece_page.header_visible("Fleece Jacket - Red"), "Fleece page header is not visible"
     print("Ended test_13_SelectRedFleeceProduct transaction")
 
 def test_14_SetRedFleecekQuantity(driver):
