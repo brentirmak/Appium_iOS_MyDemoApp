@@ -37,7 +37,7 @@ def test_04_ProceedToCheckout(driver):
     cart_page = CartPage(driver)
     login_page = LoginPage(driver)
     product_page.click_shopping_cart_icon()
-    assert cart_page.ten_onesies_pretax_amount_visible(), "Pretax amount for 10 onesies is not visible"
+    assert cart_page.pretax_visible('$79.90',timeout=30), "Pretax amount for 10 onesies is not visible"
     assert cart_page.header_visible(), "Cart page header is not visible"
     cart_page.click_proceed_to_checkout_button()
     assert login_page.header_visible(), "Login page header is not visible"
@@ -79,7 +79,7 @@ def test_07_EnterPaymentInfo(driver):
     checkout_page.enter_creditcard_security_code("999"),
     checkout_page.click_review_order_button(),
     assert checkout_page.review_your_order_header_visible(),"Review Your Order header is visible"
-    assert checkout_page.ten_onesies_posttax_amount_visible(),"Post tax amount is not visible or is incorrect"
+    assert checkout_page.posttax_visible('$85.89',timeout=30),"Post tax amount is not visible or is incorrect"
     print("Review your order header is visible")
     print("Ended test_07_EnterPaymentInfo transaction")
 
