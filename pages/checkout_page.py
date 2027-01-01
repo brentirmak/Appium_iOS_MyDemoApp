@@ -1,6 +1,8 @@
 from appium.webdriver.common.appiumby import AppiumBy
 from pages.base_page import BasePage
-
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import TimeoutException
 
 def _field_below_label(label, screen=None):
     """The TextField that follows a StaticText label (label -> following sibling wrapper ->
@@ -35,17 +37,6 @@ class CheckoutPage(BasePage):
     CHECKOUT_COMPLETE_HEADER = (AppiumBy.XPATH, '//XCUIElementTypeStaticText[@name="Checkout Complete"]')
     CONTINUE_SHOPPING_BUTTON = (AppiumBy.XPATH, '//XCUIElementTypeButton[@name="ContinueShopping"]')
     SHIPPING_HEADER = (AppiumBy.XPATH, '//XCUIElementTypeStaticText[@name="Enter a shipping address"]')
-    POSTTAX_CART_AMOUNT_FOR_ONE_BACKPACK = (AppiumBy.ACCESSIBILITY_ID,'$35.98')
-    POSTTAX_CART_AMOUNT_FOR_TWENTYFIVE_TSHIRTS = (AppiumBy.ACCESSIBILITY_ID,'$405.74')
-    POSTTAX_CART_AMOUNT_FOR_TWENTYFIVE_FLEECE = (AppiumBy.ACCESSIBILITY_ID,'$1255.74')
-    POSTTAX_CART_AMOUNT_FOR_THIRTY_BACKPACKS = (AppiumBy.ACCESSIBILITY_ID,'$905.69')
-    POSTTAX_CART_AMOUNT_FOR_FIVE_BIKELIGHTS = (AppiumBy.ACCESSIBILITY_ID,'$55.94')
-    POSTTAX_CART_AMOUNT_FOR_TWO_TSHIRTS = (AppiumBy.ACCESSIBILITY_ID, '$37.97')
-    POSTTAX_CART_AMOUNT_FOR_TEN_ONESIES = (AppiumBy.ACCESSIBILITY_ID, '$85.89')
-    POSTTAX_CART_AMOUNT_FOR_FIFTEEN_ONESIES = (AppiumBy.ACCESSIBILITY_ID, '$755.84')
-
-    POSTTAX_CART_AMOUNT_FOR_BULK1 = (AppiumBy.ACCESSIBILITY_ID, '$895.69')
-
     KEYBOARD_DISMISS_TARGETS = (ADDRESS_2_FIELD, PAYMENT_FULLNAME_FIELD)
 
     # ---------------------------
@@ -154,6 +145,16 @@ class CheckoutPage(BasePage):
         self.click_when_ready(self.REVIEW_ORDER_BUTTON, timeout)
         self.review_your_order_header_visible(timeout)
 
+    def posttax_visible(self, expected_posttax, timeout=30):
+        print(f"Will confirm that the pretax value is {expected_posttax}")
+        posttax_locator = (AppiumBy.ACCESSIBILITY_ID,f'{expected_posttax}')
+        
+        try:
+            WebDriverWait(self.driver, timeout).until(EC.presence_of_element_located(posttax_locator))
+            return True
+        except TimeoutException:
+            return False
+
     def one_backpack_posttax_amount_visible(self, timeout=30):
         print("Will confirm that $35.98 is visible")
         visible = self.is_visible(self.POSTTAX_CART_AMOUNT_FOR_ONE_BACKPACK)
@@ -184,17 +185,17 @@ class CheckoutPage(BasePage):
         assert visible, f"Expected posttax amount not visible using locator: {self.POSTTAX_CART_AMOUNT_FOR_TWENTYFIVE_TSHIRTS}"
         return visible
 
-    def ten_onesies_posttax_amount_visible(self, timeout=30):
-        print("Will confirm that $85.89 is visible")
-        visible = self.is_visible(self.POSTTAX_CART_AMOUNT_FOR_TEN_ONESIES)
-        assert visible, f"Expected pretax amount not visible using locator: {self.POSTTAX_CART_AMOUNT_FOR_TEN_ONESIES}"
-        return visible
+    #def ten_onesies_posttax_amount_visible(self, timeout=30):
+    #    print("Will confirm that $85.89 is visible")
+    #    visible = self.is_visible(self.POSTTAX_CART_AMOUNT_FOR_TEN_ONESIES)
+    #    assert visible, f"Expected pretax amount not visible using locator: {self.POSTTAX_CART_AMOUNT_FOR_TEN_ONESIES}"
+    #    return visible
     
-    def fifteen_fleece_posttax_amount_visible(self, timeout=30):
-        print("Will confirm that $755.84 is visible")
-        visible = self.is_visible(self.POSTTAX_CART_AMOUNT_FOR_FIFTEEN_ONESIES)
-        assert visible, f"Expected pretax amount not visible using locator: {self.POSTTAX_CART_AMOUNT_FOR_FIFTEEN_ONESIES}"
-        return visible
+    #def fifteen_fleece_posttax_amount_visible(self, timeout=30):
+    #    print("Will confirm that $755.84 is visible")
+    #    visible = self.is_visible(self.POSTTAX_CART_AMOUNT_FOR_FIFTEEN_ONESIES)
+    #    assert visible, f"Expected pretax amount not visible using locator: {self.POSTTAX_CART_AMOUNT_FOR_FIFTEEN_ONESIES}"
+    #    return visible
 
     def twentyfive_fleece_posttax_amount_visible(self, timeout=30):
         print("Will confirm that $1255.74 is visible")
