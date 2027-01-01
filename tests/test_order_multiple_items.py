@@ -85,7 +85,7 @@ def test_10_GoToShoppingCart(driver):
     cart_page = CartPage(driver)
     product_page.click_shopping_cart_icon()
     assert cart_page.header_visible(),"Cart page header is not visible"
-    assert cart_page.bulk1_pretax_amount_visible(),"Bulk pretax amount is not visible"
+    assert cart_page.pretax_visible("$889.70", 30), "Bulk pretax amount is not visible"
     print("Ended test_10_GoToShoppingCart transaction")
 
 def test_11_ProceedToCheckout(driver):
@@ -132,7 +132,7 @@ def test_14_EnterPaymentInfo(driver):
     checkout_page.enter_creditcard_security_code("777"),
     checkout_page.click_review_order_button(),
     checkout_page.review_your_order_header_visible(),
-    assert checkout_page.bulk1_posttax_amount_visible(),"The posttax amount is not visible or is incorrect"
+    assert checkout_page.posttax_visible("$895.69", 30), "The posttax amount is not visible or is incorrect"
     print("Review your order header is visible")
     print("Ended test_14_EnterPaymentInfo transaction")
 
