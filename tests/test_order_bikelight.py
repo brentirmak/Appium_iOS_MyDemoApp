@@ -31,7 +31,7 @@ def test_03_GoToShoppingCart(driver):
     cart_page = CartPage(driver)
     product_page.click_shopping_cart_icon()
     cart_page.header_visible()
-    assert cart_page.five_bikelights_pretax_amount_visible(), "Cart with 5 bike lights pretax amount is not visible or correct"
+    assert cart_page.pretax_visible('$49.95',timeout=30), "Pretax amount for 5 bike lights is not visible"
     print("Ended test_03_GoToShoppingCart transaction")
 
 def test_04_ProceedToCheckOut(driver):
@@ -78,7 +78,7 @@ def test_07_EnterPaymentInfo(driver):
     checkout_page.enter_creditcard_security_code("456")
     checkout_page.click_review_order_button()
     assert checkout_page.review_your_order_header_visible(), "Review your order header is not visible"
-    assert checkout_page.five_bikelights_posttax_amount_visible(), "5 Bikelights posttax amount is not visible or correct"
+    assert checkout_page.posttax_visible('$55.94',timeout=30),"Post tax amount is not visible or is incorrect"
     print("Review your order header is visible")
     print("Ended test_07_EnterPaymentInfo transaction")
 
